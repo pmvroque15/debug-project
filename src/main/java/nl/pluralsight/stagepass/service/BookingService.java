@@ -29,11 +29,12 @@ public class BookingService {
     }
 
     public Optional<Booking> getBookingById(Long id) {
+
         return bookingRepository.findById(id);
     }
 
-    public List<Booking> getBookingsByConcert(Long concertId) {
-        return bookingRepository.findAll();
+    public List<Booking> getBookingsByConcertId(Long concertId) {
+        return bookingRepository.findByConcertId(concertId);
     }
 
     @Transactional

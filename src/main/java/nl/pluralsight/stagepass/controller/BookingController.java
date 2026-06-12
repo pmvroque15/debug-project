@@ -32,9 +32,9 @@ public class BookingController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @GetMapping("/concert/{concertId}")
-    public ResponseEntity<List<Booking>> getBookingsByConcert(@PathVariable Long concertId) {
-        return ResponseEntity.ok(bookingService.getBookingsByConcert(concertId));
+    @GetMapping("/concert/{id}")
+    public ResponseEntity<List<Booking>> getBookingsByConcertId(@PathVariable Long id) {
+        return ResponseEntity.ok(bookingService.getBookingsByConcertId(id));
     }
 
     @PostMapping
