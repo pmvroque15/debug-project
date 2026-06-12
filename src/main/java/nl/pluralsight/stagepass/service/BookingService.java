@@ -45,7 +45,6 @@ public class BookingService {
         concert.setAvailableSeats(concert.getAvailableSeats() - booking.getNumberOfTickets());
 
         // Compute total price
-
         BigDecimal ticketPrice = concert.getTicketPrice();
         BigDecimal numberTickets = new BigDecimal(booking.getNumberOfTickets());
         BigDecimal total = ticketPrice.multiply(numberTickets);
@@ -54,6 +53,10 @@ public class BookingService {
         // Set booking date and concert reference
         booking.setBookingDate(LocalDate.now());
         booking.setConcert(concert);
+
+        if(concert.getAvailableSeats() < booking.getNumberOfTickets()) {
+            throw new InsufficientSeatsException("Not enough seats");
+        }
 
         return bookingRepository.save(booking);
     }
