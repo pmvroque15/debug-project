@@ -1,9 +1,11 @@
 package nl.pluralsight.stagepass.service;
 
+import nl.pluralsight.stagepass.model.Artist;
 import nl.pluralsight.stagepass.model.Concert;
 import nl.pluralsight.stagepass.repository.ConcertRepository;
 import org.springframework.stereotype.Service;
 
+import java.lang.ref.Reference;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -12,9 +14,11 @@ import java.util.Optional;
 public class ConcertService {
 
     private final ConcertRepository concertRepository;
+    private final ArtistService artistService;
 
-    public ConcertService(ConcertRepository concertRepository) {
+    public ConcertService(ConcertRepository concertRepository, ArtistService artistService) {
         this.concertRepository = concertRepository;
+        this.artistService = artistService;
     }
 
     public List<Concert> getAllConcerts() {
@@ -49,6 +53,11 @@ public class ConcertService {
             return true;
         }
         return false;
+    }
+
+
+    public List<Concert> getConcertsByArtist(Long artistId) {
+        return concertRepository.findByArtistId(artistId);
     }
 
 

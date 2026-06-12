@@ -1,6 +1,7 @@
 package nl.pluralsight.stagepass.controller;
 
 import jakarta.validation.Valid;
+import nl.pluralsight.stagepass.model.Artist;
 import nl.pluralsight.stagepass.model.Concert;
 import nl.pluralsight.stagepass.service.BookingService;
 import nl.pluralsight.stagepass.service.ConcertService;
@@ -9,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/concerts")
@@ -53,6 +55,11 @@ public class ConcertController {
             return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
         }
         return ResponseEntity.notFound().build();
+    }
+
+    @GetMapping("artist/{artistId}")
+    public ResponseEntity<List<Concert>> getConcertsByArtistId(@PathVariable Long artistId) {
+        return ResponseEntity.status(HttpStatus.OK).body(concertService.getConcertsByArtist(artistId));
     }
 
 }
